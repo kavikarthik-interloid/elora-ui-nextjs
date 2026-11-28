@@ -58,7 +58,7 @@ export default function AssessmentSection() {
               <span className="font-inter text-[17px] font-medium leading-[1.7] lg:text-[20px]">
                 {item.title}
               </span>
-              <p className="font-inter text-[17px] lg:text-[18px]  leading-[1.7] tracking-normal">
+              <p className="font-inter text-[17px] lg:text-[18px]  leading-[1.7] ">
                 {item.description}
               </p>
             </div>
@@ -68,7 +68,7 @@ export default function AssessmentSection() {
           <Button
             variant="fill"
             type="button"
-            className="font-inter text-base lg:text-lg font-medium leading-7 tracking-normal text-center px-8 h-12.5 border-0! hover:border! focus-visible:border-0! shadow-[0px_2px_15px_0px_rgba(175,125,40,0.5)]"
+            className="font-inter text-base lg:text-lg font-medium leading-7  text-center px-8 h-12.5 border-0! hover:border! focus-visible:border-0! shadow-[0px_2px_15px_0px_rgba(175,125,40,0.5)]"
           >
             <span className="flex gap-3 items-center">
               Start Your Quiz

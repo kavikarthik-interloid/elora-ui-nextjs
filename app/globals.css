@@ -274,7 +274,7 @@ input:-webkit-autofill:focus {
 }
 
 .animated-underline-swap::before {
-  background-color: #171717;
+  background-color: currentColor;
   transform: scaleX(1);
   transition: transform 300ms ease-in-out;
   transition-delay: 300ms;

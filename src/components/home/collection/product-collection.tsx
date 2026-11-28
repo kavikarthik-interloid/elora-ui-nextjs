@@ -1,5 +1,5 @@
 import CartIcon from "@/components/icons/cart";
-import MoveRightIcon from "@/components/icons/move-right";
+import SmallMoveRightIcon from "@/components/icons/small-move-right";
 import { Button } from "@/components/ui/button";
 import { productCollection } from "@/data/product-collection";
 import Image from "next/image";
@@ -23,7 +23,7 @@ export default function ProductCollection() {
           className="group animated-underline-swap inline-flex w-fit items-cente r gap-2 cursor-pointer lg:justify-end lg:items-end font-inter font-medium text-base lg:text-lg leading-7 hover:text-primary"
         >
           <span>View all products</span>
-          <MoveRightIcon className="-rotate-45 transition-transform duration-500 group-hover:rotate-0 relative lg:bottom-2" />
+          <SmallMoveRightIcon className="size-2.5 rotate-40 transition-transform duration-500 group-hover:rotate-0 relative top-2.5 lg:bottom-2" />
         </Link>
       </div>
       <div>
@@ -80,7 +80,7 @@ export default function ProductCollection() {
                       </div>
                     </div>
                     <div className="flex justify-between">
-                      <h3 className="font-cormorant font-medium text-[32px] lg:text-[34px] leading-none tracking-normal">
+                      <h3 className="font-cormorant font-medium text-[32px] lg:text-[34px] leading-none ">
                         {product.name}
                       </h3>
                       <div>
@@ -89,7 +89,7 @@ export default function ProductCollection() {
                         </span>
                       </div>
                     </div>
-                    <p className="font-inter text-[13px] lg:text-[15px] leading-none tracking-normal pt-3">
+                    <p className="font-inter text-[13px] lg:text-[15px] leading-none  pt-3">
                       {product.subtitle}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-1.75">
