@@ -20,10 +20,10 @@ export default function ProductCollection() {
         </div>
         <Link
           href="/shop"
-          className="group animated-underline-swap inline-flex w-fit items-cente r gap-2 cursor-pointer lg:justify-end lg:items-end font-inter font-medium text-base lg:text-lg leading-7 hover:text-primary"
+          className="group animated-underline-swap inline-flex w-fit gap-2 cursor-pointer lg:justify-end lg:items-end font-inter font-medium text-base lg:text-lg leading-7 hover:text-primary"
         >
           <span>View all products</span>
-          <SmallMoveRightIcon className="size-2.5 rotate-40 transition-transform duration-500 group-hover:rotate-0 relative top-2.5 lg:bottom-2" />
+          <SmallMoveRightIcon className="size-2.5 rotate-40 transition-transform duration-500 group-hover:rotate-0 relative top-2.5 lg:-top-2" />
         </Link>
       </div>
       <div>

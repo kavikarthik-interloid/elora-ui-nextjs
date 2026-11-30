@@ -708,3 +708,38 @@ input:-webkit-autofill:focus {
     transform: translateY(300%);
   }
 }
+
+@keyframes spring-pulse {
+  0% {
+    scale: 1.25;
+  }
+  20% {
+    scale: 2.9;
+  }
+  32% {
+    scale: 2.75;
+  }
+  44% {
+    scale: 3;
+  }
+  56% {
+    scale: 2.75;
+  }
+  78% {
+    scale: 1;
+  }
+  100% {
+    scale: 1.25;
+  }
+}
+
+.spring-icon {
+  transform-origin: 98% 93%;
+  animation: spring-pulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spring-icon {
+    animation: none;
+  }
+}

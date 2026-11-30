@@ -6,6 +6,7 @@ import TickIcon from "@/components/icons/tick";
 import { Button } from "@/components/ui/button";
 import MoveRightIcon from "@/components/icons/move-right";
 import frame from "@/assets/Frame.svg";
+import SpringArrowIcon from "@/components/icons/spring-arrow";
 
 export const benefits = [
   {
@@ -35,7 +36,8 @@ export default function SleepFeature() {
           />
         </div>
         <div className="bg-card absolute bottom-0 px-3.5 py-4 xl:py-6.5 xl:px-6 -right-3 text-white h-35 w-42.75 md:w-56.25 md:h-46 xl:w-68 xl:h-55.5 md:-bottom-10 md:-right-10 rounded-[15px]">
-          <QuoteIcon className="absolute -left-1 -top-1" />
+          <SpringArrowIcon className="absolute spring-icon w-4.5 h-5.25 -left-7 top-12 xl:top-25" />
+          <QuoteIcon className="absolute -left-1 text-white -top-1 w-5 h-5 md:w-7 md:h-7 md:-top-2.5 lg:w-8.25 lg:h-8.25" />
           <div className="flex gap-1 items-center">
             <StarIcon className="size-2.5 md:size-3 lg:size-3.5" />
             <span className="font-inter text-[10px] xl:text-sm md:text-xs leading-[170%]">
@@ -45,7 +47,6 @@ export default function SleepFeature() {
           <span className="font-inter text-[12px] md:text-sm xl:text-lg leading-[170%] relative top-4.25 md:top-5.5 xl:top-6.5">
             &quot;I finally sleep through the night again.&quot;
           </span>
-
           <div className="relative pt-5 md:pt-10 flex justify-end">
             <Image
               src={frame}
@@ -69,7 +70,7 @@ export default function SleepFeature() {
             menopause.
           </p>
         </div>
-        <ul className="grid grid-cols-2 pt-6.25 md:pt-7.5 md:gap-y-3.5 xl:gap-y-2 xl:pt-12.25">
+        <ul className="grid grid-cols-2 pt-6.25 md:pt-7.5 md:gap-y-3.5 xl:gap-y-2 xl:pt-12.25 xl:text-lg">
           {benefits.map((benefit) => (
             <li
               key={benefit.label}
