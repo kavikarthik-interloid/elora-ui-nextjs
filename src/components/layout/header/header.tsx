@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../../ui/tooltip";
 import { NavigationMenu, NavigationMenuList } from "../../ui/navigation-menu";
 import { ShopMenu } from "./shop-dropdown/shop-menu";
 import { ScienceMenu } from "./science-dropdown/science-menu";
-import { JournalMenu } from "./journal-dropdown/journey-menu";
+import { JournalMenu } from "./journal-dropdown/journal-menu";
 import { MobileNavigation } from "../mobile-navigation/mobile-navigation";
 import SearchPanel from "./search-panel";
 import { cn } from "cn";

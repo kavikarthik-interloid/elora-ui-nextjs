@@ -19,7 +19,7 @@ export function ScienceMenu() {
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="mb-5 flex items-start justify-between">
               <p className="font-inter text-lg font-bold uppercase tracking-[0.15em] text-primary">
-              Our Science
+                Our Science
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { Minus, Plus, Truck, X } from "lucide-react";
 
-import { shopCategories } from "@/data/shop-menu";
+import { products } from "@/data/products";
 import CartIcon from "@/components/icons/cart";
 import {
   Sheet,
@@ -19,20 +19,21 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import BinIcon from "@/components/icons/bin";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import MoveRightIcon from "@/components/icons/move-right";
 import EmptyCart from "./empty-cart";
+import Link from "next/link";
 
 type CartLine = {
-  product: (typeof shopCategories)[number];
+  product: (typeof products)[number];
   quantity: number;
 };
 
-const FREE_SHIPPING_THRESHOLD = 1105;
+const FREE_SHIPPING_THRESHOLD = 1000;
 
 export default function CartDrawer() {
   const [items, setItems] = useState<CartLine[]>(() =>
-    shopCategories
+    products
       .filter((product) => product.id === 1 || product.id === 3)
       .map((product) => ({ product, quantity: 1 })),
   );
@@ -67,6 +68,8 @@ export default function CartDrawer() {
     );
   }
 
+  const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <Sheet>
       <Tooltip>
@@ -80,7 +83,7 @@ export default function CartDrawer() {
                   aria-label="Open cart"
                   className="inline-flex items-center justify-center cursor-pointer"
                 >
-                  <CartIcon className="hover:text-primary"/>
+                  <CartIcon className="hover:text-primary" />
                 </button>
               }
             />
@@ -91,19 +94,19 @@ export default function CartDrawer() {
           sideOffset={8}
           className="rounded-[14px] bg-black px-5 py-2 text-lg text-white"
         >
-          Card
+          Cart
         </TooltipContent>
       </Tooltip>
       <SheetContent
         side="right"
         showCloseButton={false}
-        className="gap-0 overflow-hidden rounded-[20px] border-0 bg-[#F6F2EC] text-[#242321] shadow-xl data-[side=right]:h-[58%] sm:data-[side=right]:h-[72%] md:data-[side=right]:h-[70%] lg:data-[side=right]:h-[86%] xl:data-[side=right]:h-[94%] data-[side=right]:w-full data-[side=right]:max-w-full data-[side=right]:sm:max-w-101.25 data-[side=right]:lg:max-w-135 data-[side=right]:xl:max-w-150"
+        className="gap-0 overflow-hidden rounded-[20px] border-0 bg-background text-foreground shadow-xl data-[side=right]:h-[58%] sm:data-[side=right]:h-[72%] md:data-[side=right]:h-[70%] lg:data-[side=right]:h-[86%] xl:data-[side=right]:h-[94%] data-[side=right]:w-full data-[side=right]:max-w-full data-[side=right]:sm:max-w-101.25 data-[side=right]:lg:max-w-135 data-[side=right]:xl:max-w-150"
       >
         <div className="flex shrink-0 items-center justify-between px-7.5 pt-6">
           <SheetTitle className="font-cormorant text-[26px] md:text-[30px] font-bold text-primary-text-secondary">
             Cart
             <sup className="ml-1 text-center font-inter text-base font-medium uppercase leading-7 tracking-[2px]">
-              1
+              {itemCount}
             </sup>
           </SheetTitle>
           <SheetClose
@@ -157,17 +160,17 @@ export default function CartDrawer() {
                 >
                   <div className="relative size-18 h-22 lg:h-27 lg:w-23 overflow-hidden rounded-md bg-[#e5ded2]">
                     <Image
-                      src={product.cartImage}
-                      alt={product.title}
+                      src={product.packshot}
+                      alt={product.name}
                       fill
                       sizes="72px"
-                      className="object-cover"
+                      className="object-cover "
                     />
                   </div>
                   <div className="relative min-w-0 flex-1">
                     <button
                       type="button"
-                      aria-label={`Remove ${product.title} from cart`}
+                      aria-label={`Remove ${product.name} from cart`}
                       onClick={() => removeItem(product.id)}
                       className="absolute right-0 top-0 p-0.5 hover:text-primary cursor-pointer"
                     >
@@ -178,10 +181,10 @@ export default function CartDrawer() {
                       SUBSCRIPTION • MONTHLY
                     </p>
                     <h2 className="font-cormorant text-[20px] lg:text-[24px] mt-1.25 lg:mt-1.75 font-medium leading-tight">
-                      {product.title}
+                      {product.name}
                     </h2>
                     <p className="mt-0.75 lg:mt-1 text-[10px] lg:text-sm font-inter leading-4 text-[#393735]">
-                      {product.cartDescription}
+                      {product.description}
                     </p>
 
                     <div className="mt-1.25 lg:mt-3 flex items-center justify-between font-inter gap-2">
@@ -191,7 +194,8 @@ export default function CartDrawer() {
 
                       <div className="flex h-6.75 items-center rounded-full border border-1.5 border-[#c7c3bd]">
                         <button
-                          aria-label={`Decrease ${product.title} quantity`}
+                          type="button"
+                          aria-label={`Decrease ${product.name} quantity`}
                           disabled={quantity <= 1}
                           onClick={() => changeQuantity(product.id, -1)}
                           className="inline-flex size-7 items-center justify-center disabled:opacity-40 cursor-pointer"
@@ -202,7 +206,8 @@ export default function CartDrawer() {
                           {quantity}
                         </span>
                         <button
-                          aria-label={`Increase ${product.title} quantity`}
+                          type="button"
+                          aria-label={`Increase ${product.name} quantity`}
                           onClick={() => changeQuantity(product.id, 1)}
                           className="inline-flex size-7 items-center justify-center cursor-pointer"
                         >
@@ -218,7 +223,7 @@ export default function CartDrawer() {
             <EmptyCart />
           )}
         </div>
-        {subtotal && (
+        {items.length > 0 && (
           <div className="shrink-0 border-t border border-white bg-background px-7.5 pb-6 pt-2.5 lg:pt-6.5">
             <div className="flex items-center justify-between">
               <p className="text-xs md:text-sm lg:text-lg font-inter tracking-[2px] font-medium">
@@ -231,13 +236,17 @@ export default function CartDrawer() {
             <p className="mt-1.5 text-[9px] md:text-[10px] lg:text-[13px] text-[#77736e]">
               Shipping, taxes, and discounts calculated at checkout
             </p>
-            <Button
-              variant="fill"
-              className="group mt-6.25 w-full flex h-9 items-center justify-center lg:h-11 gap-3.75 font-medium rounded-full bg-primary text-[13px] text-sm lg:text-base text-white transition-colors hover:bg-[#9d7123]"
+            <Link
+              href="/coming-soon"
+              className={buttonVariants({
+                variant: "fill",
+                className:
+                  "group mt-6.25 w-full flex h-9 items-center justify-center lg:h-11 gap-3.75 font-medium rounded-full bg-primary text-[13px] text-sm lg:text-base text-white transition-colors hover:bg-[#9d7123]",
+              })}
             >
               Proceed to Checkout
-              <MoveRightIcon className="group-hover/button:-rotate-45 transition-normal duration-500"/>
-            </Button>
+              <MoveRightIcon className="group-hover/button:-rotate-45 transition-normal duration-500" />
+            </Link>
           </div>
         )}
       </SheetContent>

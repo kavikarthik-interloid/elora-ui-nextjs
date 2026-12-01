@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import MedicinePrepare1 from "@/assets/medicine-procedure1.png";
-import MedicinePrepare2 from "@/assets/medicine-procedure2.png";
+import MedicinePrepare1 from "@/assets/medicine-procedure1.jpg";
+import MedicinePrepare2 from "@/assets/medicine-procedure2.jpg";
 import { cn } from "cn";
 import { ourStats, procedure } from "@/data/elora-science";
 import SmallMoveRightIcon from "@/components/icons/small-move-right";
@@ -15,16 +15,16 @@ export default function EloraScience() {
           <span className="text-primary font-inter font-medium text-[14px] xl:text-base leading-[100%] tracking-[0.15em]">
             OUR SCIENCE
           </span>
-          <h1 className="font-cormorant font-medium text-4xl xl:text-[64px] text-white pt-5.25">
+          <h2 className="font-cormorant font-medium text-4xl xl:text-[64px] text-white pt-5.25">
             Built on <em>evidence</em>, not trends.
-          </h1>
+          </h2>
           <p className="font-inter  text-[17px] xl:text-[22px] leading-[170%]  text-white pt-5.25 md:pt-6.5 md:w-[85%] xl:w-full">
             Every formula begins with a peer-reviewed body of research, is
             reviewed by our clinical advisory board, and is verified by
             independent third-party laboratories.
           </p>
           <Link
-            href="/shop"
+            href="/coming-soon"
             className="group animated-underline-swap underline-white pt-6 text-white inline-flex w-fit  items-end gap-3 cursor-pointer lg:justify-end lg:items-end font-inter font-medium text-base lg:text-lg leading-7 hover:text-primary"
           >
             <span className="font-inter font-medium text-base leading-7  text-center ">
@@ -41,7 +41,8 @@ export default function EloraScience() {
                 alt="MedicinePrepare1"
                 fill
                 quality={100}
-                className="object-cover size-full object-[center_60%] xl:object-[center_60%]"
+                sizes="auto"
+                className="object-cover  object-[center_60%] xl:object-[center_60%]"
               />
             </div>
             <ul className="grid grid-cols-2 pt-6 md:pt-12.75 gap-x-7.5 md:gap-x-15.5 xl:pt-10.75">
@@ -80,7 +81,8 @@ export default function EloraScience() {
             alt="MedicinePrepare2"
             fill
             quality={100}
-            className="object-cover size-full object-[center_60%]"
+            sizes="auto"
+            className="object-cover object-[center_60%]"
           />
         </div>
         <ul className="pt-6 md:pt-12.5 xl:w-[40%] xl:flex xl:flex-col xl:justify-center xl:pt-0">

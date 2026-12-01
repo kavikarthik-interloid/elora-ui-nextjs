@@ -12,7 +12,7 @@ import Subscription from "./subscription/subscription";
 
 export default function Home() {
   return (
-    <main className="">
+    <>
       <Header overlay />
       <HeroSection />
       <MarqueeDemo />
@@ -24,6 +24,6 @@ export default function Home() {
       <FieldNotes />
       <Subscription />
       <SiteFooter />
-    </main>
+    </>
   );
 }

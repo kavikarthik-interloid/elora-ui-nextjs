@@ -3,15 +3,15 @@ import { ReviewRotator } from "./review-rotator";
 
 export default function FieldNotes() {
   return (
-    <section className="px-5 bg-card pt-9.25 pb-10.25 md:px-11.25 xl:px-26 lg:flex lg:w-full lg:h-full lg:gap-10 xl:gap-51.5">
+    <section className="px-5 bg-card pt-9.25 pb-10.25 md:px-11.25 xl:px-26 lg:flex lg:w-full lg:gap-10 xl:gap-51.5">
       <div className="flex flex-col lg:w-1/2 lg:justify-center">
         <div>
           <span className="font-inter text-sm lg:text-base font-medium uppercase leading-[100%] tracking-[0.15em] text-white/60">
             Field Notes
           </span>
-          <h1 className="font-cormorant text-[36px] xl:text-[64px] font-medium leading-[100%] tracking-normal text-white pt-5.25">
+          <h2 className="font-cormorant text-[36px] xl:text-[64px] font-medium leading-[100%] tracking-normal text-white pt-5.25">
             Fifty thousand <em>quiet</em> transformations.
-          </h1>
+          </h2>
           <p className="font-inter text-[17px] xl:text-[22px] font-normal leading-[170%] tracking-normal text-white pt-5">
             Real letters from women who have found their way back to themselves
             through Elora&apos;s protocols. Edited for length, never for

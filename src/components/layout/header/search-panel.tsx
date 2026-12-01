@@ -12,13 +12,14 @@ import { Search, X } from "lucide-react";
 import { useState } from "react";
 import { navigationItems } from "../mobile-navigation/mobile-navigation";
 import Image from "next/image";
-import { shopCategories } from "@/data/shop-menu";
-import { journalArticles } from "@/data/journey-menu";
+import { products } from "@/data/products";
+import { journalArticles } from "@/data/journal-menu";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import Link from "next/link";
 
 const trendingSearches = [
   "Hot flashes",
@@ -86,7 +87,10 @@ export default function SearchPanel() {
           </header>
           <div className="flex flex-col w-full px-8 pb-8 md:pb-13 lg:w-full lg:px-15 xl:px-30 xl:pb-16">
             <div className="mt-19 md:mt-17 lg:mt-13.5 flex items-center gap-3 xl:gap-7.5 border-b border-[#BDBAB5] pb-2">
-              <Search size={23} className="shrink-0 xl:size-10 text-[#AAA9A7]" />
+              <Search
+                size={23}
+                className="shrink-0 xl:size-10 text-[#AAA9A7]"
+              />
               <input
                 type="search"
                 placeholder="Search products, symptoms..."
@@ -103,7 +107,7 @@ export default function SearchPanel() {
                   <button
                     key={term}
                     type="button"
-                    className="flex w-fit shrink-0 items-center justify-center rounded-full border border-[#C9C6C2] px-1.5 md:px-3 lg:px-3.75 py-1 text-xs md:text-sm lg:text-base  text-muted-foreground transition-colors hover:border-primary hover:bg-transparent hover:text-primary"
+                    className="cursor-pointer flex w-fit shrink-0 items-center justify-center rounded-full border border-[#C9C6C2] px-1.5 md:px-3 lg:px-3.75 py-1 text-xs md:text-sm lg:text-base  text-muted-foreground transition-colors hover:border-primary hover:bg-transparent hover:text-primary"
                   >
                     {term}
                   </button>
@@ -117,33 +121,28 @@ export default function SearchPanel() {
                     SUGGESTED PRODUCTS
                   </h2>
                   <div className="flex relative flex-col space-y-4 h-full lg:flex-col overflow-visible">
-                    {shopCategories.slice(0, 2).map((product) => (
-                      <a
-                        href="/shop"
-                        key={product.title}
-                        className="flex items-center gap-4 hover:bg-"
+                    {products.slice(0, 2).map((product) => (
+                      <Link
+                        href={product.href}
+                        key={product.id}
+                        className="group flex items-center gap-4 hover:bg-muted-foreground/10 p-2 rounded-lg px-3"
                       >
-                        <div className="corner-frame relative size-15.5 shrink-0 overflow-visible rounded-xl bg-[#E1DDD7]">
+                        <div className="corner-frame relative size-14 shrink-0 overflow-visible rounded-xl bg-[#E1DDD7]">
                           <Image
-                            src={product.image}
-                            alt={product.title}
-                            width={48}
-                            height={76}
-                            sizes="48px"
-                            className="absolute bottom-0 left-1/2 z-10 h-18 w-12 -translate-x-1/2"
+                            src={product.dropdownImage}
+                            alt={product.name}
+                            className="object-cover absolute bottom-0 left-1/2 z-10 h-26 w-30 -translate-x-1/2 translate-y-4"
                           />
                         </div>
-
                         <div>
-                          <h3 className="font-cormorant text-[15px]  md:text-lg lg:text-[20px] xl:text-[24px] leading-tight hover:text-primary">
-                            {product.title}
+                          <h3 className="font-cormorant text-[15px]  md:text-lg lg:text-[20px] xl:text-[24px] leading-tight group-hover:text-primary">
+                            {product.name}
                           </h3>
-
                           <p className="mt-1 text-[10px] md:text-xs lg:text-sm xl:text-[17px] text-muted-foreground">
-                            {product.description}
+                            {product.category}
                           </p>
                         </div>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </section>
@@ -155,10 +154,10 @@ export default function SearchPanel() {
                   </h2>
                   <div className="space-y-5">
                     {journalArticles.slice(0, 2).map((article) => (
-                      <a
-                        href="/journal"
+                      <Link
+                        href="/coming-soon"
                         key={article.title}
-                        className="flex items-center gap-4 lg:gap-4.5"
+                        className="group flex items-center gap-4 lg:gap-4.5 hover:bg-muted-foreground/10 p-2 rounded-lg px-3"
                       >
                         <div className="relative size-15.5 shrink-0 overflow-hidden rounded-xl bg-[#E1DDD7]">
                           <Image
@@ -170,28 +169,19 @@ export default function SearchPanel() {
                           />
                         </div>
                         <div>
-                          <h3 className="font-cormorant text-[15px] md:text-lg lg:text-[20px] xl:text-[24px] leading-tight hover:text-primary">
+                          <h3 className="font-cormorant text-[15px] md:text-lg lg:text-[20px] xl:text-[24px] leading-tight group-hover:text-primary">
                             {article.title}
                           </h3>
                           <p className="mt-1 text-[10px] md:text-xs lg:text-sm xl:text-[17px] text-muted-foreground">
                             {article.readTime}
                           </p>
                         </div>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </section>
               )}
             </section>
-            {navigationItems.length === 0 && navigationItems.length === 0 && (
-              <div className="py-12 text-center">
-                <p className="font-cormorant text-2xl">No results found</p>
-
-                <p className="mt-2 text-sm text-secondary">
-                  Try searching for another product or symptom.
-                </p>
-              </div>
-            )}
           </div>
         </div>
       </SheetContent>

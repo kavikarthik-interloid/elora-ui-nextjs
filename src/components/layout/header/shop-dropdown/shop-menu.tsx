@@ -6,7 +6,7 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { shopCategories } from "@/data/shop-menu";
+import { products } from "@/data/products";
 import { ShopCategoryItem } from "./shop-category-item";
 import { ShopPromoBanner } from "./shop-promo-banner";
 
@@ -26,7 +26,7 @@ export function ShopMenu() {
               <NavigationMenuLink
                 render={
                   <Link
-                    href="/shop"
+                    href="/coming-soon"
                     className="flex items-center gap-2 font-cormorant text-[22px] bg-transparent hover:bg-transparent text-foreground hover:text-primary"
                   >
                     Shop All
@@ -36,8 +36,14 @@ export function ShopMenu() {
               />
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {shopCategories.map((category) => (
-                <ShopCategoryItem key={category.title} {...category} />
+              {products.map((product) => (
+                <ShopCategoryItem
+                  key={product.id}
+                  title={product.name}
+                  description={product.category}
+                  image={product.dropdownImage}
+                  href={product.href}
+                />
               ))}
             </div>
           </div>

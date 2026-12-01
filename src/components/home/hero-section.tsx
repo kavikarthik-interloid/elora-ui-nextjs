@@ -1,5 +1,5 @@
 import Image from "next/image";
-import heroImage from "@/assets/image1.svg";
+import heroImage from "@/assets/hero-image.jpg";
 import MoveRightIcon from "../icons/move-right";
 import Sparkles from "../icons/sparkles";
 import { Button } from "../ui/button";
@@ -10,14 +10,15 @@ export default function HeroSection() {
   const router = useRouter();
   return (
     <section className="relative isolate overflow-hidden bg-[#302b24] text-white lg:min-h-[72%] xl:min-h-[95%]">
-      <span className="object-fill">
+      <div className="absolute inset-0">
         <Image
           src={heroImage}
           alt="Woman looking out of a window"
           fill
-          className="object-cover object-[35%_center] sm:object-[25%_center] md:object-[20%_center] lg:object-center 2xl:object-center"
+          loading="eager"
+          className="object-cover  object-[35%_center] sm:object-[25%_center] md:object-[20%_center] lg:object-center 2xl:object-center"
         />
-      </span>
+      </div>
       <div className="absolute inset-0 z-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.37)_7.6%,rgba(0,0,0,0)_50%)]" />
       <div className="absolute inset-0 z-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.21)_0%,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_50%)]" />
       <div className="absolute inset-0 z-0 bg-[linear-gradient(0deg,#000000_3%,rgba(0,0,0,0)_51%)]" />
@@ -46,7 +47,7 @@ export default function HeroSection() {
             </Button>
             <Button
               variant="ghost"
-              onClick={() => router.push("/shop")}
+              onClick={() => router.push("/coming-soon")}
               className="glass-btn button-fill-hover flex h-12 w-45 items-center justify-center rounded-full px-5 font-inter text-base font-medium text-white transition-colors sm:h-13 sm:min-w-47"
             >
               Shop Bestsellers

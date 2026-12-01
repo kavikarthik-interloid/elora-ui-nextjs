@@ -6,7 +6,7 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import { journalArticles } from "@/data/journey-menu";
+import { journalArticles } from "@/data/journal-menu";
 import { JournalArticleItem } from "./journal-article-item";
 
 export function JournalMenu() {
@@ -24,7 +24,7 @@ export function JournalMenu() {
             <NavigationMenuLink
               render={
                 <Link
-                  href="/journal"
+                  href="/coming-soon"
                   className="flex items-center gap-2 bg-transparent font-cormorant text-[22px] text-foreground hover:bg-transparent hover:text-primary"
                 >
                   Explore All

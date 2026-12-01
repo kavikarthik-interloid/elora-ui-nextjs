@@ -4,7 +4,7 @@ import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 const WORD = "Elora";
-const JUMP_HEIGHT = 5;
+const JUMP_HEIGHT = 7;
 
 interface EloraIntroProps {
   onComplete: () => void;
@@ -221,7 +221,7 @@ export function EloraIntro({ onComplete }: EloraIntroProps) {
   return (
     <motion.div
       ref={scope}
-      className="fixed inset-0  flex items-center justify-center bg-black"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-black"
     >
       <div
         ref={wordRef}

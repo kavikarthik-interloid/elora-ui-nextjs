@@ -7,7 +7,7 @@ export default function ForgotPassword() {
     <main className="flex flex-col w-full h-full font-medium">
       <div className="w-full h-3/4 flex flex-col justify-end p-5">
         <Header />
-        <ForgotPasswordForm/>
+        <ForgotPasswordForm />
       </div>
       <SiteFooter />
     </main>

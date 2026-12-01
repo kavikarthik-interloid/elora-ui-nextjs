@@ -3,10 +3,11 @@ import SleepImage from "@/assets/sleep3.png";
 import QuoteIcon from "@/components/icons/quote";
 import StarIcon from "@/components/icons/star";
 import TickIcon from "@/components/icons/tick";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import MoveRightIcon from "@/components/icons/move-right";
 import frame from "@/assets/Frame.svg";
 import SpringArrowIcon from "@/components/icons/spring-arrow";
+import Link from "next/link";
 
 export const benefits = [
   {
@@ -32,6 +33,7 @@ export default function SleepFeature() {
             src={SleepImage}
             alt="SleepImage"
             fill
+            sizes="(min-width: 1280px) calc((100vw - 200px) / 2), (min-width: 1024px) calc((100vw - 164px) / 2), (min-width: 768px) calc(100vw - 164px), calc(100vw - 50px)"
             className="object-cover rounded-[22px] md:scale-100"
           />
         </div>
@@ -58,12 +60,12 @@ export default function SleepFeature() {
       </div>
       <div className="pt-5.75 md:pt-11 lg:w-1/2">
         <div>
-          <h4 className="font-inter font-medium text-[14px] xl:text-base leading-[100%] tracking-[0.15em] uppercase text-primary">
+          <span className="font-inter font-medium text-[14px] xl:text-base leading-[100%] tracking-[0.15em] uppercase text-primary">
             Featured · No. 01
-          </h4>
-          <h1 className="font-cormorant font-medium text-[36px] xl:text-[64px] leading-[100%] pt-5.25 lg:pt-5">
+          </span>
+          <h2 className="font-cormorant font-medium text-[36px] xl:text-[64px] leading-[100%] pt-5.25 lg:pt-5">
             Sleep, <em>restored.</em>
-          </h1>
+          </h2>
           <p className="font-inter  text-[17px] xl:text-[22px] leading-[170%] pt-5.5">
             A clinically-formulated blend designed to support deep,
             uninterrupted sleep through the hormonal shifts of perimenopause and
@@ -84,16 +86,19 @@ export default function SleepFeature() {
           ))}
         </ul>
         <div className="flex justify-between md:justify-start md:gap-11 pt-11.75 md:pt-17.5 xl:pt-19.25">
-          <Button
-            variant="fill"
-            type="button"
-            className="font-inter text-base lg:text-lg font-medium leading-7 md:px-7 lg:px-9 text-center px-5 h-12.5 border-0! hover:border! focus-visible:border-0! shadow-[0px_2px_15px_0px_rgba(175,125,40,0.5)]"
+          <Link
+            href="/coming-soon"
+            className={buttonVariants({
+              variant: "fill",
+              className:
+                "font-inter text-base lg:text-lg font-medium leading-7 md:px-7 lg:px-9 text-center px-5 h-12.5 border-0! hover:border! focus-visible:border-0! shadow-[0px_2px_15px_0px_rgba(175,125,40,0.5)]",
+            })}
           >
             <span className="flex gap-3 items-center">
               Shop Sleep
               <MoveRightIcon className="group-hover/button:-rotate-45 transition-normal duration-500" />
             </span>
-          </Button>
+          </Link>
           <div className="flex flex-col items-end">
             <p className="text-base md:text-lg lg:text-[20px] leading-[170%]">
               <span>$52</span>

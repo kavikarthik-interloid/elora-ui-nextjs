@@ -19,6 +19,6 @@ export default function QuoteIcon({ className }: { className?: string }) {
           stroke="currentColor"
         />
       </svg>
-    </div>  
+    </div>
   );
 }

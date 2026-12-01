@@ -4,8 +4,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { cormorantGaramond, inter, quantify, zain } from "@/lib/fonts";
 import "./globals.css";
 import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
 import ScrollToTop from "@/components/layout/scroll-to-top";
+import { cn } from "cn";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 

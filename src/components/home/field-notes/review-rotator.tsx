@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
 import Image, { StaticImageData } from "next/image";
 import QuoteIcon from "@/components/icons/quote";
+import { cn } from "cn";
 
 const DURATION = 4000;
 
@@ -48,8 +48,9 @@ export function ReviewRotator({ reviews }: { reviews: Review[] }) {
                   src={reviewer.image}
                   alt={reviewer.name}
                   fill
+                  sizes="125px"
                   className={cn(
-                    "object-cover object-[center_-15%] scale-190",
+                    "object-cover object-[center_-15%] scale-190 ",
                     reviewer.id === 2 &&
                       "translate-y-8 translate-x-2 scale-160",
                     reviewer.id === 3 && "translate-y-5  scale-160",

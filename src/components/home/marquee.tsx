@@ -1,5 +1,5 @@
+import { cn } from "cn";
 import * as React from "react";
-import { cn } from "@/lib/utils";
 
 interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -16,7 +16,10 @@ export function Marquee({
 }: MarqueeProps) {
   return (
     <div
-      className={cn("w-full overflow-hidden z-10 bg-secondary-background", className)}
+      className={cn(
+        "w-full overflow-hidden z-10 bg-secondary-background",
+        className,
+      )}
       {...props}
     >
       <div className="relative flex max-w-none overflow-hidden py-5">

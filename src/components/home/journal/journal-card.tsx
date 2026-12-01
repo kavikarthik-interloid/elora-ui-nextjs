@@ -22,6 +22,9 @@ const lgPlacement: Record<number, string> = {
 
 export default function JournalCard({ journal }: JournalCardProps) {
   const isShort = journal.id === 1 || journal.id === 4;
+  const imageSizes = isShort
+    ? "(min-width: 1280px) calc(58.333vw - 123px), (min-width: 1024px) calc(58.333vw - 54.5px), (min-width: 768px) calc(50vw - 51px), calc(100vw - 40px)"
+    : "(min-width: 1280px) calc(41.667vw - 93px), (min-width: 1024px) calc(41.667vw - 43.5px), (min-width: 768px) calc(50vw - 51px), calc(100vw - 40px)";
 
   return (
     <div
@@ -36,7 +39,8 @@ export default function JournalCard({ journal }: JournalCardProps) {
         src={journal.image}
         alt={journal.title}
         fill
-        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        sizes={imageSizes}
+        className="object-cover  transition-transform duration-500 ease-out group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-[linear-gradient(180.26deg,rgba(0,0,0,0)_27.01%,rgba(0,0,0,0.4)_99.77%)]" />
       <span className="absolute top-2.25 left-5.25 xl:left-8.25 xl:top-6.5 font-cormorant text-[32px] xl:text-[70px] xl:font-medium leading-7 text-primary">

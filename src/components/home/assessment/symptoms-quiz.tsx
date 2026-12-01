@@ -29,7 +29,7 @@ export default function SymptomsQuiz() {
           <div className="h-full w-1/2 rounded-full bg-primary" />
         </div>
         <div className="mt-9">
-          <p className="text-[11px] lg:text-[13px] font-medium tracking-[2px] text-[foreground">
+          <p className="text-[11px] lg:text-[13px] font-medium tracking-[2px] text-foreground">
             YOUR SYMPTOMS
           </p>
           <h2
@@ -64,7 +64,7 @@ export default function SymptomsQuiz() {
               </li>
             ))}
           </ul>
-          <p className="mt-11 flex items-center gap-2  text-base text-foreground hover:text-primary cursor-pointer">
+          <p className="mt-11 flex items-center gap-2  text-base text-foreground hover:text-primary">
             <ArrowLeft aria-hidden="true" size={20} strokeWidth={1.5} />
             <span className="mt-0.5">Back</span>
           </p>
@@ -73,7 +73,9 @@ export default function SymptomsQuiz() {
           aria-label="Your wellness match"
           className="assessment-card-rock absolute -bottom-14 right-2 z-10 w-42.75 md:w-48.5 lg:w-62.5 lg:-bottom-25 rounded-2xl bg-card px-5 py-4 text-background shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
         >
-          <p className="text-[10px] font-inter lg:text-sm tracking-[2px]">YOUR MATCH</p>
+          <p className="text-[10px] font-inter lg:text-sm tracking-[2px]">
+            YOUR MATCH
+          </p>
           <h3 className="mt-1 font-cormorant text-[20px] md:text-[22px] lg:text-[30px] font-semibold leading-tight">
             Sleep + Balance
           </h3>

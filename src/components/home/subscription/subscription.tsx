@@ -3,10 +3,11 @@
 import { useState } from "react";
 import MoveRightIcon from "@/components/icons/move-right";
 import TickIcon from "@/components/icons/tick";
-import { Button } from "@/components/ui/button";
-import { productCollection } from "@/data/product-collection";
+import { buttonVariants } from "@/components/ui/button";
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { products } from "@/data/products";
 
 export const subscriptionPolicy = [
   { label: "Pause anytime" },
@@ -17,14 +18,13 @@ export const subscriptionPolicy = [
 
 export default function Subscription() {
   const [quantities, setQuantities] = useState<Record<number, number>>({});
-  const products = productCollection.slice(0, 2);
-  const itemCount = products.reduce(
+  const subscriptionProducts = products.slice(0, 2);
+  const itemCount = subscriptionProducts.reduce(
     (count, product) => count + (quantities[product.id] ?? 1),
     0,
   );
-  const total = products.reduce(
-    (sum, product) =>
-      sum + Number(product.price) * (quantities[product.id] ?? 1),
+  const total = subscriptionProducts.reduce(
+    (sum, product) => sum + product.price * (quantities[product.id] ?? 1),
     0,
   );
 
@@ -37,14 +37,14 @@ export default function Subscription() {
 
   return (
     <section className="px-5 py-6 md:py-16.25 md:px-10.75 lg:flex lg:py-37.25 lg:px-25.5">
-      <div className="w-1/2">
+      <div className="xl:w-1/2">
         <div>
           <span className="font-inter text-sm xl:text-base font-medium text-primary leading-[100%] tracking-[0.15em] uppercase">
             Subscription
           </span>
-          <h1 className="font-cormorant pt-5.25 xl:pt-5 text-[36px] lg:text-[64px] lg:w-[75%] font-medium leading-[100%] tracking-normal">
+          <h2 className="font-cormorant pt-5.25 xl:pt-5 text-[36px] lg:text-[64px] lg:w-[75%] font-medium leading-[100%] tracking-normal">
             Wellness that <em>adapts</em> with you.
-          </h1>
+          </h2>
           <p className="font-inter text-[17px] xl:text-[22px] pt-5 md:pt-7 xl:pt-27.5 md:w-[60%] lg:w-[80%] font-normal leading-[170%] tracking-normal">
             Your body shifts. Your protocol should too. Pause, swap, or adjust
             your delivery in a single tap — and save 20% on every order.
@@ -62,16 +62,19 @@ export default function Subscription() {
               </div>
             ))}
           </div>
-          <Button
-            variant="fill"
-            type="button"
-            className="font-inter text-base lg:text-lg font-medium leading-7 md:px-7 lg:px-9 text-center px-5 h-12.5 border-0! hover:border! focus-visible:border-0! shadow-[0px_2px_15px_0px_rgba(175,125,40,0.5)]"
+          <Link
+            href="/coming-soon"
+            className={buttonVariants({
+              variant: "fill",
+              className:
+                "font-inter text-base lg:text-lg font-medium leading-7 md:px-7 lg:px-9 text-center px-5 h-12.5 border-0! hover:border! focus-visible:border-0! shadow-[0px_2px_15px_0px_rgba(175,125,40,0.5)]",
+            })}
           >
             <span className="flex gap-3 items-center">
               Manage Subscription
               <MoveRightIcon className="group-hover/button:-rotate-45 transition-normal duration-500" />
             </span>
-          </Button>
+          </Link>
         </div>
       </div>
       <div className="pt-9.25 md:pt-19.25 lg:min-h-144.75 lg:w-261">
@@ -81,22 +84,25 @@ export default function Subscription() {
               <span className="font-inter text-[11px] xl:text-[13px] font-medium leading-[100%] tracking-[0.15em] uppercase">
                 Your next delivery
               </span>
-              <h1 className="font-cormorant pt-2.5 text-2xl text-[34px] font-medium leading-[100%] tracking-normal">
+              <h3 className="font-cormorant pt-2.5 text-2xl xl:text-[34px] font-medium leading-[100%] tracking-normal">
                 July 05, 2026
-              </h1>
+              </h3>
             </div>
             <div className="flex justify-center items-center">
-              <Button
-                type="button"
-                aria-label="pause"
-                className="group flex button-fill-hover font-inter items-center justify-center rounded-full px-5 md:px-6.75 md:py-1.5 text-xs button-fill-hover shop-now-button bg-background! border-primary text-primary hover:bg-background! hover:text-white! font-medium transition-colors sm:text-base backdrop-blur-sm"
+              <Link
+                href="/coming-soon"
+                aria-label="Pause subscription"
+                className={buttonVariants({
+                  className:
+                    "group flex font-inter items-center justify-center rounded-full! px-5 md:px-6.75 md:py-1.5 text-xs button-fill-hover shop-now-button bg-background! border-primary! text-primary!  hover:text-white! font-medium transition-colors sm:text-base backdrop-blur-sm",
+                })}
               >
                 <span className="relative z-10">Pause</span>
-              </Button>
+              </Link>
             </div>
           </div>
           <div className="pt-10 flex flex-col gap-2.5 lg:pt-11.5">
-            {products.map((product) => {
+            {subscriptionProducts.map((product) => {
               const quantity = quantities[product.id] ?? 1;
               return (
                 <div
@@ -105,10 +111,11 @@ export default function Subscription() {
                 >
                   <div className="relative w-12 h-14.5 lg:w-20.25 lg:h-25.25 shrink-0 overflow-hidden rounded-[5px]">
                     <Image
-                      src={product.image}
+                      src={product.packshot}
                       alt={product.name}
                       fill
-                      className="object-cover transition-transform duration-500 hover:scale-105"
+                      sizes="(min-width: 1024px) 81px, 48px"
+                      className="object-cover transition-transform duration-500 hover:scale-105 "
                     />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col gap-1 lg:gap-2.75">
@@ -116,7 +123,7 @@ export default function Subscription() {
                       {product.name}
                     </span>
                     <span className="font-inter text-[11px] xl:text-lg leading-5 text-foreground/80">
-                      {product.subtitle}
+                      {product.description}
                     </span>
                   </div>
                   <div className="flex shrink-0 flex-col items-center gap-3 md:flex-row md:gap-15 md:text-center lg:flex-col lg:gap-3.75">

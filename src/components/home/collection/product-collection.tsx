@@ -1,7 +1,7 @@
 import CartIcon from "@/components/icons/cart";
 import SmallMoveRightIcon from "@/components/icons/small-move-right";
-import { Button } from "@/components/ui/button";
-import { productCollection } from "@/data/product-collection";
+import { buttonVariants } from "@/components/ui/button";
+import { products } from "@/data/products";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,41 +19,51 @@ export default function ProductCollection() {
           </span>
         </div>
         <Link
-          href="/shop"
+          href="/coming-soon"
           className="group animated-underline-swap inline-flex w-fit gap-2 cursor-pointer lg:justify-end lg:items-end font-inter font-medium text-base lg:text-lg leading-7 hover:text-primary"
         >
           <span>View all products</span>
-          <SmallMoveRightIcon className="size-2.5 rotate-40 transition-transform duration-500 group-hover:rotate-0 relative top-2.5 lg:-top-2" />
+          <SmallMoveRightIcon className="size-2.5 rotate-40 transition-transform duration-500 group-hover:rotate-0 relative top-2.5 lg:-top-2"/>
         </Link>
       </div>
       <div>
         <div className="pt-10 md:pt-13.25 xl:mt-25">
-          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 md:gap-5 2xl:gap-10">
-            {productCollection.map((product) => {
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 md:gap-5 2xl:gap-10">
+            {products.map((product) => {
               return (
                 <li
                   key={product.id}
-                  className="px-6 py-6.25 border w- border-white rounded-[25px] shadow-[0px_0px_20px_0px_rgba(0,0,0,0.05)] group"
+                  className="px-6 py-6.25 border border-white rounded-[25px] shadow-[0px_0px_20px_0px_rgba(0,0,0,0.05)] group"
                 >
-                  <div className="relative size-full h-89.25 rounded-[25px] bg-background overflow-hidden">
+                  <div className="relative h-89.25 2xl:h-120 rounded-[25px] bg-background overflow-hidden">
                     <Image
-                      src={product.image}
-                      alt={product.title}
+                      src={product.packshot}
+                      alt={product.category}
                       fill
-                      className="object-cover rounded-[25px] hover:scale-105 transistion-all duration-400 "
+                      sizes="(min-width: 1536px) 20vw, (min-width: 1280px) 24vw, (min-width: 1024px) 26vw, (min-width: 768px) 37vw, (min-width: 640px) 39vw, calc(100vw - 88px)"
+                      className="object-cover xl:object-fill rounded-[25px] hover:scale-105 transition-all duration-400"
                     />
                     <div className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 translate-y-4 scale-95 opacity-0 transition-[translate,scale,opacity,filter] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[translate,opacity] group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-hover:blur-0 group-hover:duration-700 motion-reduce:transition-none">
-                      <Button
-                        variant="ghost"
-                        className="glass-btn bottom-4 button-fill-hover text-base shop-now-button backdrop-blur-sm  w-32.25 h-10 rounded-full border border-white/10"
+                      <Link
+                        href={product.href}
+                        className={buttonVariants({
+                          variant: "ghost",
+                          className:
+                            "glass-btn bottom-4 button-fill-hover text-base shop-now-button w-32.25 h-10 rounded-full border bg-white/20! border-white/10 backdrop-blur-3xl shadow-sm",
+                        })}
                       >
                         Shop Now
-                      </Button>
+                      </Link>
                     </div>
                     <div className="pointer-events-none absolute right-4 top-4 z-10 translate-x-4 scale-90 opacity-0 transition-[translate,scale,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100 group-hover:duration-900 motion-reduce:transition-none">
-                      <Button
-                        variant="icon-fill"
-                        className="cart-scroll-button h-10 w-10 rounded-full glass-btn"
+                      <Link
+                        href={product.href}
+                        aria-label="Cart options coming soon"
+                        className={buttonVariants({
+                          variant: "icon-fill",
+                          className:
+                            "cart-scroll-button h-10 w-10 rounded-full glass-btn",
+                        })}
                       >
                         <span className="icon-scroll">
                           <span className="relative z-10 icon-scroll-track">
@@ -65,13 +75,13 @@ export default function ProductCollection() {
                             </span>
                           </span>
                         </span>
-                      </Button>
+                      </Link>
                     </div>
                   </div>
-                  <div className="w-full rounded-xl bg-[#F5F1EB] pt-4.25">
+                  <div className="w-full rounded-xl bg-background pt-4.25">
                     <div className="flex items-start justify-between">
                       <span className="font-inter font-medium text-sm text-primary leading-none tracking-[0.15em] uppercase">
-                        {product.title}
+                        {product.category}
                       </span>
                       <div className="text-right flex flex-col items-start">
                         <span className="text-[20px] font-medium relative bottom-1">
@@ -90,7 +100,7 @@ export default function ProductCollection() {
                       </div>
                     </div>
                     <p className="font-inter text-[13px] lg:text-[15px] leading-none  pt-3">
-                      {product.subtitle}
+                      {product.description}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-1.75">
                       {product.benefits.map((benefit) => (

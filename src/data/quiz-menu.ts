@@ -85,8 +85,10 @@ export const quizQuestions: QuizQuestion[] = [
   {
     id: 6,
     name: "almost there",
+    section: "Results",
     question: "What should we send your results ?",
-    description: "Your personalized recommendation, plus quiet, considered writing on hormonal health. Unsubscribe anytime.",
+    description:
+      "Your personalized recommendation, plus quiet, considered writing on hormonal health. Unsubscribe anytime.",
     mode: "none",
   },
 ];

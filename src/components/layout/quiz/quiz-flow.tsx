@@ -39,11 +39,13 @@ export default function QuizFlow() {
   const router = useRouter();
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
+  const [email, setEmail] = useState("");
   const [stepDirection, setStepDirection] = useState<number>(1);
   const [isSelectingSingle, setIsSelectingSingle] = useState(false);
   const singleAnswerTimeout = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
+  const emailInputRef = useRef<HTMLInputElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const question = quizQuestions[currentIndex];
   const selected = answers[question.id] ?? [];
@@ -102,24 +104,24 @@ export default function QuizFlow() {
   }
 
   return (
-    <main className="min-h-80 bg-[#f6f2ec]">
+    <main className="min-h-80 bg-background">
       <section className="mx-auto md:px-10 px-6.5 max-w-395 pb-12 pt-24 md:pt-30">
         <Link
           href="/home"
           className="relative text-sm lg:text-base uppercase tracking-[0.2em] flex gap-2.5 items-center text-foreground font-medium"
         >
           <span className="absolute flex gap-2.5 items-center pt-4 xl:mt-20  min-[1700px]:right-365">
-            <span className="hover:text-primary animated-underline">Home{" "}</span>
-          <span>
-            <VectorIcon></VectorIcon>
-          </span>{" "}
-          <span className="text-primary">Quiz</span>
+            <span className="hover:text-primary animated-underline">Home </span>
+            <span>
+              <VectorIcon></VectorIcon>
+            </span>{" "}
+            <span className="text-primary">Quiz</span>
           </span>
         </Link>
         <div className="mt-13 xl:mt-30 flex items-center justify-between text-xs uppercase tracking-[0.2em]">
           <span className="text-muted-foreground text-xs lg:text-base font-medium">
-            Step {String(currentIndex + 1).padStart(2, "0")} -{" "}
-            {question.section}
+            Step {String(currentIndex + 1).padStart(2, "0")}
+            {question.section && ` - ${question.section}`}
           </span>
           <span className="text-primary text-sm md:text-base font-medium">
             {progress}%
@@ -173,7 +175,7 @@ export default function QuizFlow() {
                   key={option.id}
                   className={`group flex min-h-14 md:min-h-18.75 cursor-pointer items-center gap-4 hover:border-primary rounded-xl border px-5 py-3 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-primary/50 ${
                     isSelected
-                      ? "border-[#aa7d4e] shadow-[0_4px_16px_rgba(0,0,0,0.05)]"
+                      ? "border-primary shadow-[0_4px_16px_rgba(0,0,0,0.05)]"
                       : "border-white"
                   }`}
                 >
@@ -208,16 +210,20 @@ export default function QuizFlow() {
               );
             })}
             {question.mode === "none" && (
-              <div className="mt-1.75 xl:w-3/4">
+              <form noValidate className="mt-1.75 xl:w-3/4">
                 <p className="text-sm md:text-[17px] lg:text-[22px] max-w-85 sm:max-w-[85%] lg:max-w-[90%] font-inter font-medium">
                   {question.description}
                 </p>
                 <input
-                  type="input"
+                  ref={emailInputRef}
+                  type="email"
+                  name="email"
                   placeholder="your@email.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
                   className="w-full h-12 font-cormorant placeholder:text-2xl md:placeholder:text-[28px] border-b border-border bg-transparent mt-8 md:mt-10 px-0 pb-4.75 text-2xl md:text-[28px] md:text-xl xl:text-[24px] leading-normal text-secondary outline-none focus:border-primary"
                 />
-              </div>
+              </form>
             )}
           </motion.fieldset>
         </AnimatePresence>
@@ -239,9 +245,15 @@ export default function QuizFlow() {
               variant="fill"
               type="button"
               disabled={!isLastQuestion && selected.length === 0}
-              onClick={() =>
-                isLastQuestion ? router.push("/quiz/results") : goNext()
-              }
+              onClick={() => {
+                if (!isLastQuestion) {
+                  goNext();
+                  return;
+                }
+                if (emailInputRef.current?.reportValidity()) {
+                  router.push("/quiz/results");
+                }
+              }}
               className="group rounded-full px-6 py-5 md:h-12 lg:h-13 font-inter font-medium text-base md:text-lg border-0! hover:border! focus-visible:border-0!  shadow-[0px_2px_15px_0px_rgba(175,125,40,0.5)] text-white disabled:cursor-not-allowed disabled:opacity-40"
             >
               {currentIndex === quizQuestions.length - 1 &&

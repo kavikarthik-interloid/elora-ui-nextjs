@@ -68,9 +68,9 @@ export default function Submenu({
                 src={item.image}
                 alt=""
                 className={cn(
-                  "object-fill",
+                  "object-cover ",
                   animate &&
-                    "absolute bottom-0 left-1/2 h-18 w-11 -translate-x-1/2",
+                    "absolute bottom-0 left-1/2 h-26 w-25 -translate-x-1/2 translate-y-4",
                 )}
               />
             </div>
@@ -103,7 +103,10 @@ export default function Submenu({
           render={
             <Link
               href={promo.href}
-              className={cn("group relative mt-auto block min-h-35 overflow-hidden rounded-[18px]", align && ("min-h-43.5"))}
+              className={cn(
+                "group relative mt-auto block min-h-35 overflow-hidden rounded-[18px]",
+                align && "min-h-43.5",
+              )}
             />
           }
         >
@@ -119,7 +122,12 @@ export default function Submenu({
           {animate && (
             <div className="absolute -inset-1 rounded-[inherit] bg-[linear-gradient(90deg,rgba(0,0,0,0.78)_0.21%,rgba(0,0,0,0.65)_32.42%,rgba(0,0,0,0.43)_62.88%,rgba(0,0,0,0)_88.35%)]" />
           )}
-          <div className={cn("pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10", align && ("ring-0"))}/>
+          <div
+            className={cn(
+              "pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10",
+              align && "ring-0",
+            )}
+          />
           <div
             className={cn(
               "relative z-10 flex h-full max-w-80 flex-col justify-center gap-2 p-5",

@@ -4,21 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #f6f2ec;
-    --foreground: #222222;
-    --primary: #af7d28;
-    --primary-text-secondary: #b17d26;
-    --secondary: #61605f;
-    --card: #505a4a;
-    --border: #e8e1d6;
-    --line: #e6e6e6;
-    --secondary-background: #1c1c1c;
-    --sheet-background: #ece9e3;
-    --icon: #a77e50;
-  }
-}
 :root {
   --background: oklch(96.258% 0.00896 78.133);
   --foreground: oklch(25.197% 0.00003 271.152);
@@ -126,7 +111,6 @@ body {
   overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 @keyframes marquee-scroll {
@@ -278,6 +262,10 @@ input:-webkit-autofill:focus {
   transform: scaleX(1);
   transition: transform 300ms ease-in-out;
   transition-delay: 300ms;
+}
+
+.animated-underline-swap.underline-white::before {
+  background-color: white;
 }
 
 .animated-underline-swap::after {

@@ -5,16 +5,19 @@ import Link from "next/link";
 
 export default function QuizResultsHero() {
   return (
-    <section className="min-h-150 bg-[#222222] px-5 pb-14 pt-20 text-white sm:px-8">
+    <section className="min-h-150 bg-foreground px-5 pb-14 pt-20 text-white sm:px-8">
       <nav
         aria-label="Breadcrumb"
         className="mx-auto mt-12 flex max-w-5xl items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em]"
       >
-        <Link href="/home" className="relative text-sm lg:text-base uppercase tracking-[0.2em] flex gap-2.5 items-center text-white">
+        <Link
+          href="/home"
+          className="relative text-sm lg:text-base uppercase tracking-[0.2em] flex gap-2.5 items-center text-white"
+        >
           Home
         </Link>
         <span>
-          <VectorIcon className="text-white"/>
+          <VectorIcon className="text-white" />
         </span>
         <Link href="/quiz" className="hover:text-primary">
           Quiz

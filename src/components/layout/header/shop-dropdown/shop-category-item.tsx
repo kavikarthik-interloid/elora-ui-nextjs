@@ -1,10 +1,10 @@
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 
 type ShopCategoryItemProps = {
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   href: string;
 };
 
@@ -23,10 +23,7 @@ export function ShopCategoryItem({
         <Image
           src={image}
           alt={title}
-          width={57}
-          height={94}
-          sizes="57px"
-          className="absolute left-1/2 bottom-0 z-10 h-21 w-14.25 -translate-x-1/2 object-none"
+          className="absolute left-1/2 bottom-0 z-10 h-31 w-20 -translate-x-1/2 translate-y-5 object-cover"
         />
       </div>
       <div className="flex flex-col gap-1">

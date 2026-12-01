@@ -16,9 +16,10 @@ import TwitterIcon from "../../icons/twitter";
 import InstagramIcon from "../../icons/instagram";
 import YoutubeIcon from "../../icons/youtube";
 import FaceBookIcon from "../../icons/facebook";
-import { shopCategories, shopPromo } from "@/data/shop-menu";
+import { products } from "@/data/products";
+import { shopPromo } from "@/data/shop-menu";
 import { scienceFeature, scienceLinks } from "@/data/science-menu";
-import { journalArticles } from "@/data/journey-menu";
+import { journalArticles } from "@/data/journal-menu";
 import { ChevronRight, X } from "lucide-react";
 import { type ImageProps } from "next/image";
 import Submenu, { MobileSubmenuConfig, MobileSubmenuItem } from "./submenu";
@@ -47,7 +48,14 @@ export const navigationItems = [
     href: "/shop",
     submenu: {
       title: "Shop",
-      items: toMobileItems(shopCategories),
+      items: toMobileItems(
+        products.map((product) => ({
+          title: product.name,
+          description: product.category,
+          image: product.dropdownImage,
+          href: product.href,
+        })),
+      ),
       allLink: { href: "/shop", label: "Shop All" },
       promo: shopPromo,
       animate: true,
@@ -110,7 +118,7 @@ export function MobileNavigation() {
       </SheetTrigger>
       <SheetContent
         side="left"
-        className="flex h-dvh w-full max-w-none flex-col gap-0 border-none bg-foreground p-0 text-white [&>button]:hidden"
+        className="flex h-full w-full max-w-none flex-col gap-0 border-none bg-foreground p-0 text-white [&>button]:hidden"
       >
         <SheetTitle className="sr-only">Elora Navigation</SheetTitle>
         <header className="flex h-19 shrink-0 items-center justify-between px-7">
@@ -148,7 +156,7 @@ export function MobileNavigation() {
             <ul className="space-y-5">
               {navigationItems.map((item) => (
                 <li key={item.label}>
-                  <div className="flex  items-center justify-between transition-transform duration-200 ease-out hover:text-primary">
+                  <div className="flex items-center justify-between transition-transform duration-200 ease-out hover:text-primary">
                     {item.submenu ? (
                       <button
                         type="button"
@@ -187,6 +195,7 @@ export function MobileNavigation() {
             <SheetClose
               render={
                 <Button
+                  type="button"
                   onClick={() => router.push("/login")}
                   variant="fill"
                   className="flex min-h-10 text-sm items-center justify-center gap-1 rounded-full bg-primary px-5 font-medium font-inter hover:text-white transition-colors hover:bg-primary"
@@ -198,68 +207,76 @@ export function MobileNavigation() {
             </SheetClose>
             <div className="flex items-center gap-1">
               <Button
+                nativeButton={false}
+                render={
+                  <Link
+                    href="https://facebook.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
+                  />
+                }
                 variant="icon-slide"
                 className="social-icon-button px-0 h-10 fill rounded-full bg-secondary-background text-primary hover:text-white"
               >
-                <Link
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
-                >
-                  <span className="social-icon-pop inline-flex">
-                    <FaceBookIcon />
-                  </span>
-                </Link>
+                <span className="social-icon-pop inline-flex">
+                  <FaceBookIcon />
+                </span>
               </Button>
               <Button
+                nativeButton={false}
+                render={
+                  <Link
+                    href="https://x.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X"
+                    className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
+                  />
+                }
                 variant="icon-slide"
                 className="social-icon-button px-0 h-10 fill rounded-full bg-secondary-background text-primary"
               >
-                <Link
-                  href="https://x.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="X"
-                  className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
-                >
-                  <span className="social-icon-pop inline-flex">
-                    <TwitterIcon />
-                  </span>
-                </Link>
+                <span className="social-icon-pop inline-flex">
+                  <TwitterIcon />
+                </span>
               </Button>
               <Button
+                nativeButton={false}
+                render={
+                  <Link
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
+                  />
+                }
                 variant="icon-slide"
                 className="social-icon-button px-0 h-10 fill rounded-full bg-secondary-background text-primary"
               >
-                <Link
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
-                >
-                  <span className="social-icon-pop inline-flex">
-                    <InstagramIcon />
-                  </span>
-                </Link>
+                <span className="social-icon-pop inline-flex">
+                  <InstagramIcon />
+                </span>
               </Button>
               <Button
+                nativeButton={false}
+                render={
+                  <Link
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
+                  />
+                }
                 variant="icon-slide"
                 className="social-icon-button px-0 h-10 fill rounded-full bg-secondary-background text-primary"
               >
-                <Link
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                  className="relative z-10 flex size-9 items-center justify-center rounded-full text-primary group-hover/button:text-white"
-                >
-                  <span className="social-icon-pop inline-flex">
-                    <YoutubeIcon />
-                  </span>
-                </Link>
+                <span className="social-icon-pop inline-flex">
+                  <YoutubeIcon />
+                </span>
               </Button>
             </div>
           </div>

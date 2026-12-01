@@ -1,5 +1,6 @@
+import Link from "next/link";
 import MoveRightIcon from "../icons/move-right";
-import { Button } from "../ui/button";
+import { buttonVariants } from "../ui/button";
 import leafImage from "@/assets/leaf.png";
 import Footer from "./footer";
 
@@ -20,22 +21,25 @@ export default function SiteFooter() {
           <span className="w-full font-cormorant text-4xl md:hidden">
             Wellness that adapts with you.
           </span>
-          <h1 className="hidden w-full text-center font-cormorant text-4xl xl:text-[64px]  md:block md:leading-[1.1]">
+          <h2 className="hidden w-full text-center font-cormorant text-4xl xl:text-[64px]  md:block md:leading-[1.1]">
             Your next chapter starts here.
-          </h1>
+          </h2>
           <p className="max-w-lg font-inter text-base  text-white/80 md:text-center md:text-base xl:text-[22px] md:leading-[1.7]">
             Personalized wellness support designed for every transition.
           </p>
         </div>
-        <Button
-          variant="fill"
-          type="button"
+        <Link
+          href="/quiz"
           aria-label="Take the quiz"
-          className="group mt-18 h-12 w-fit self-start rounded-[100px] border px-7 py-3 text-start font-inter text-base font-medium leading-6  md:mt-8 md:self-center md:text-center md:text-[1.125rem]"
+          className={buttonVariants({
+            variant: "fill",
+            className:
+              "group mt-18 h-12 w-fit self-start rounded-[100px] border px-7 py-3 text-start font-inter text-base font-medium leading-6 md:mt-8 md:self-center md:text-center md:text-[1.125rem]",
+          })}
         >
           Take the Quiz{" "}
           <MoveRightIcon className="group-hover/button:-rotate-45 transition-normal duration-500" />
-        </Button>
+        </Link>
       </div>
       <div>
         <Footer />

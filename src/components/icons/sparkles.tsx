@@ -13,6 +13,6 @@ export default function Sparkles() {
         clipRule="evenodd"
         fill="currentColor"
       />
-    </svg>  
+    </svg>
   );
 }
